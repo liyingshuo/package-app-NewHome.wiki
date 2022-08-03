@@ -1,0 +1,91 @@
+1.
+windows打开ubuntu
+打开windows控制命令行，输入ubuntu，或输入快捷键win+r，输入ubuntu
+桌面新建文件夹package-app-NewHome
+cd /mnt/c/Users/lys/Desktop/package-app-NewHome
+/mnt/c/Users/lys/Desktop/package-app-NewHome可在.bashrc中做成软连接命令
+export NewHome="/mnt/c/Users/lys/Desktop/package-app-NewHome"
+cd $NewHome
+
+2.
+windows安装git
+https://git-scm.com/download
+配置gitconfig
+git config --global user.name "liyingshuo"
+git config --global user.email "liyingshuo@xiaomi.com"
+git config --global core.editor "vim"
+
+3.
+配置bashrc
+vim ~/.bashrc
+# some more ls aliases
+alias ll='ls -lAF'
+alias l='ls -lF'
+alias cd1='cd ../'
+alias cd2='cd ../../'
+alias cd3='cd ../../../'
+alias cd4='cd ../../../../'
+alias cd5='cd ../../../../../'
+alias cd6='cd ../../../../../../'
+alias ninja='./prebuilts/build-tools/linux-x86/bin/ninja'
+alias cdlk='cd vendor/mediatek/proprietary/bootable/bootloader/lk/'
+alias cdpreloader='cd vendor/mediatek/proprietary/bootable/bootloader/preloader/'
+alias cdmodem='cd vendor/mediatek/proprietary/modem/'
+alias cdk='cd kernel-4.14'
+alias cddts='cd kernel-4.14/arch/arm64/boot/dts/mediatek/'
+alias cdconfig='cd kernel-4.14/arch/arm64/configs/'
+alias rs='repo sync -cd --no-tags -j6'
+alias rs.='repo sync -cd --no-tags -j6 .'
+alias rr='rm -rf'
+alias gl='git log'
+alias glp='git log -p '
+alias gs='git status'
+alias gd='git diff'
+alias gdc='git diff --cache'
+alias ga='git add'
+alias ga.='git add .'
+alias gc='git commit'
+alias gcs='git commit -sm '
+alias gca='git commit --amend'
+alias gcc='git cherry-pick --continue'
+alias grh='git reset --hard'
+alias gc='git checkout '
+alias gc.='git checkout .'
+alias gcb='git checkout -b '
+alias gcx='git clean -xdf'
+alias gfa='git fetch --all'
+alias gbd='git branch -D '
+alias gba='git branch -a'
+alias gri='git rebase -i'
+alias grc='git rebase --continue'
+alias grv='git remote -v'
+alias gpg='git push --no-thin ssh://liyingshuo@gerrit.pt.mioffice.cn:29418/ HEAD:refs/for/'
+alias gpo='git push --no-thin ssh://liyingshuo@gerrit.odm.mioffice.cn:29418/ HEAD:refs/for/'
+......
+export desktop="/mnt/c/Users/lys/Desktop"
+export NewHome="/mnt/c/Users/lys/Desktop/package-app-NewHome"
+
+4.
+创建github仓库配置gitbub
+https://github.com/liyingshuo/package-app-NewHome
+github贴入公钥ssh
+生成公钥
+ssh-keygen -t rsa -C "liyingshuo@xiaomi.com"
+Enter file in which to save the key (/home/lys/.ssh/id_rsa): /home/lys/.ssh/id_rsa
+lys@DESKTOP-N0NQ2EE:~$ cat .ssh/id_rsa.pub
+https://jingyan.baidu.com/article/aa6a2c141d4ba74d4d19c443.html
+贴入公钥
+https://jingyan.baidu.com/article/f0062228f5458dbad3f0c8c6.html
+
+5.
+生成commit并推送
+echo "# package-app-NewHome" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin git@github.com:liyingshuo/package-app-NewHome.git
+git push -u origin main
+ps: 如果想使用git Signed-off-by: liyingshuo <liyingshuo@xiaomi.com>的话，git commit -m 要改成 git commit -sm
+
+
